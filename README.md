@@ -2,12 +2,18 @@
 
 Which goes first, a 9.8 on an isolated lab system or a 6.5 on an exposed gateway with known exploitation?
 
-Open **index.html** in a browser. Edit the gateway example, turn off known exploitation and compare the queue. Export JSON to keep the inputs. Reloading restores the examples.
+**Offline prototype** · [Read the scoring function](model.js) · [Check the test cases](test.js)
+
+Download the repository ZIP from **Code**, extract it and open **index.html** in a browser. Keep the JavaScript files beside the HTML. Edit the gateway example, turn off known exploitation and compare the queue. Export JSON to keep the inputs. Reloading restores the examples.
 
 | Example | Base | Local points | Queue |
 |---|---:|---:|---|
 | External gateway | 6.5 | 73 | P1 |
 | Isolated lab | 9.8 | 49 | P3 |
+
+## Try a counterfactual
+
+Remove the known-exploitation flag from the gateway and save. Its score falls to 48. Both entries become P3 and the lab moves ahead by one point. Turn the flag back on and the gateway returns to P1. This is the policy choice to challenge during a review.
 
 ## Decision rules
 
@@ -21,4 +27,4 @@ These are illustrative policy choices. The points are separate from CVSS and hav
 
 ## Check the model
 
-Run `node test.js` with Node 20+. No dependencies. The export contains the inputs only. Keep sensitive inventory out of demo files.
+Run `node test.js && node interaction.test.js` with Node 20+. No dependencies. The interaction tests exercise the handlers with a simulated DOM. The export contains the inputs only. Keep sensitive inventory out of demo files.

@@ -11,7 +11,8 @@ const cells = r => {
   const p=prioritize(r)
   return [p.priority,r.finding,r.severity,p.score,p.reasons.join(' · ') || 'Base score only']
 }
-const summary = () => rows.filter(r=>prioritize(r).priority==='P1').length+' P1 findings'
+const countLabel = (n, label, plural=label+'s') => n+' '+(n===1?label:plural)
+const summary = () => countLabel(rows.filter(r=>prioritize(r).priority==='P1').length,'P1 finding')
 const form=document.querySelector('form')
 const saveButton=document.querySelector('#save')
 let editing=null
@@ -33,7 +34,7 @@ function render(){
   const body=document.querySelector('tbody')
   body.replaceChildren()
   rows.sort((a,b)=>rank(b)-rank(a))
-  document.querySelector('output').textContent=rows.length+' entries · '+summary()
+  document.querySelector('output').textContent=countLabel(rows.length,'entry','entries')+' · '+summary()
   rows.forEach((item,i)=>{
     const tr=body.insertRow()
     for(const value of cells(item)) tr.insertCell().textContent=value
@@ -41,6 +42,7 @@ function render(){
     for(const label of ['Edit','Remove']){
       const button=document.createElement('button')
       button.textContent=label
+      button.setAttribute('aria-label',label+' '+(item.finding || item.risk))
       button.onclick=()=>{
         if(label==='Remove'){
           if(confirm('Remove this entry?')){rows.splice(i,1);form.reset();render()}
