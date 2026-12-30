@@ -41,6 +41,7 @@ function render(){
     for(const label of ['Edit','Remove']){
       const button=document.createElement('button')
       button.textContent=label
+      button.setAttribute('aria-label',label+' '+(item.finding || item.risk))
       button.onclick=()=>{
         if(label==='Remove'){
           if(confirm('Remove this entry?')){rows.splice(i,1);form.reset();render()}
