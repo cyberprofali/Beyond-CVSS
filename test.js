@@ -14,8 +14,15 @@ for (const known of [false,true]) for (const exposed of [false,true]) for (const
   let previous = 0
   for (let step=0;step<=100;step++) {
     const result=assess({severity:step/10,known,exposed,critical})
+    // Reference calculation uses integer tenths and checks every priority band.
+    const points=Math.floor((step+1)/2)+(known?25:0)+(exposed?15:0)+(critical?10:0)
+    let band='P4'
+    if(points>=25) band='P3'
+    if(points>=50 || known) band='P2'
+    if(points>=75 || (known && (critical || exposed))) band='P1'
+    assert.equal(result.score,points)
+    assert.equal(result.priority,band)
     assert(result.score>=previous && result.score<=100)
-    if(known && (critical||exposed)) assert.equal(result.priority,'P1')
     previous=result.score
   }
 }

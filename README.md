@@ -27,4 +27,12 @@ These are illustrative policy choices. The points are separate from CVSS and hav
 
 ## Check the model
 
-Run `node test.js && node interaction.test.js` with Node 20+. No dependencies. The interaction tests exercise the handlers with a simulated DOM. The export contains the inputs only. Keep sensitive inventory out of demo files.
+From the repository root, run `node test.js && node interaction.test.js` with Node 20 or later. No packages are required. Tests cover all 808 combinations of one-decimal base scores and the three flags. The interaction tests exercise the queue, editing and export with a simulated DOM.
+
+## Data handling
+
+Use fictional findings only. The app keeps the queue in memory. Export writes a plain-text JSON file containing the names, base scores and flags in queue order. Scores and priorities are recalculated on screen. The prototype has no import function. Clearing the list does not erase downloaded files.
+
+## License
+
+[MIT License](LICENSE)
